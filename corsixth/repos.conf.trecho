@@ -1,0 +1,3 @@
+# Trecho para scripts/github/repos.conf (repositório brisa-jogos): o scripts/17 copia por mapeamento "origem=>destino",
+# então não há cópia duplicada aqui. Juntar estes caminhos à linha do brisa-jogos (todos numa linha só, separados por espaço):
+projetos/brisa-jogos/corsixth/LEIA-ME.md=>corsixth/LEIA-ME.md @P/corsixth=>corsixth/pacote buildroot-ext/loja/receitas/corsixth.receita=>corsixth/loja/corsixth.receita buildroot-ext/loja/receitas/corsixth=>corsixth/loja/corsixth

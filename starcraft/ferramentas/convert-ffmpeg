@@ -1,0 +1,6 @@
+#!/bin/sh
+# convert-ffmpeg: substituto do ImageMagick para o startool (Brisa OS, 20/12/2026). Pôr no PATH como "convert".
+# O startool chama: convert -delay 4 -loop 0 "DIR/image*.png" SAIDA.gif → aqui vira ffmpeg (25 q/s, paleta própria).
+for a; do o=$a; done
+for a; do case "$a" in *image\*.png) d=${a%image\*.png};; esac; done
+exec ffmpeg -y -framerate 25 -i "${d}image%05d.png" -filter_complex "split[a][b];[a]palettegen=reserve_transparent=0[p];[b][p]paletteuse" -loop 0 "$o"

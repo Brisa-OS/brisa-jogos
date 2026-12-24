@@ -1,0 +1,10 @@
+#!/bin/sh
+# Substituto do "ffmpeg" para o startool do Stargus, para quem não tem o ffmpeg no PC (Brisa OS, 19/12/2026).
+# O startool chama "ffmpeg -y -i ENTRADA.wav -acodec libvorbis SAIDA.ogg" para cada som. Este script faz o mesmo
+# com o wav2ogg (compile: gcc -O2 -o wav2ogg wav2ogg.c -lvorbisenc -lvorbis -logg -lm). Se o WAV não for PCM,
+# copia o WAV com o nome .ogg (o SDL_mixer reconhece o formato pelo conteúdo).
+# Uso: mkdir bin; cp ffmpeg-wav2ogg bin/ffmpeg; cp wav2ogg bin/; PATH=$PWD/bin:$PATH startool ...
+in=""; out=""
+while [ $# -gt 0 ]; do case "$1" in -i) in="$2"; shift ;; -*) ;; *) out="$1" ;; esac; shift; done
+[ -n "$in" ] && [ -n "$out" ] || exit 1
+"$(dirname "$0")/wav2ogg" 0.2 "$in" "$out" || cp "$in" "$out"
